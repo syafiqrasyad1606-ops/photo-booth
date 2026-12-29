@@ -30,6 +30,19 @@ import yellowCat from "./assets/stickers/yellow cat.png";
 import yellowCat2 from "./assets/stickers/yellow cat 2.png";
 import cute from "./assets/stickers/cute.png";
 
+import tpl_spideyFilm from "./assets/templates/spideyFilm.webp";
+import tpl_spideyPolaroid from "./assets/templates/spideyPolaroid.webp";
+import tpl_toyStory from "./assets/templates/toyStory.webp";
+import tpl_shinchan from "./assets/templates/shinchan.webp";
+import tpl_hotSauce from "./assets/templates/hotSauce.webp";
+import tpl_lilFlower from "./assets/templates/lilFlower.webp";
+import tpl_boo from "./assets/templates/boo.webp";
+import tpl_discoSpidey from "./assets/templates/discoSpidey.webp";
+import tpl_redSpidey from "./assets/templates/redSpidey.webp";
+import tpl_the1975 from "./assets/templates/the1975.webp";
+import tpl_scrapDiary from "./assets/templates/scrapDiary.webp";
+import tpl_arctic from "./assets/templates/arctic.webp";
+
 const ICONS = {
   galeri: "data:image/png;base64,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",
   belakang: "data:image/png;base64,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",
@@ -87,6 +100,22 @@ const SCRAPBOOK = [
   { id: "retro", name: "Retro Good Vibes", bg: "#FBE7B6", badge: "GOOD VIBES", stickers: [
     st("left", 0.12, 144, sun, -8), st("left", 0.48, 139, flowerOrange, 6), st("left", 0.8, 134, cute, -5),
     st("right", 0.2, 147, yellowCat, 8), st("right", 0.58, 134, flowerGoodVibes, -6), st("right", 0.85, 130, yellowCat2, 5)] },
+];
+
+
+const TEMPLATES = [
+  { id: "spideyFilm", name: "Spidey Film", src: tpl_spideyFilm, slots: [[353, 529, 445, 334, 0.0], [355, 900, 445, 336, 0.0], [355, 1273, 443, 333, 0.0]] },
+  { id: "spideyPolaroid", name: "Spidey Polaroid", src: tpl_spideyPolaroid, slots: [[784, 452, 588, 463, 0.246], [739, 1035, 591, 463, 0.087], [606, 1624, 588, 467, 0.306]] },
+  { id: "toyStory", name: "Toy Story", src: tpl_toyStory, slots: [[600, 437, 781, 526, 0.0], [600, 1117, 781, 526, 0.0], [600, 1813, 781, 526, 0.0]] },
+  { id: "shinchan", name: "Shin-chan", src: tpl_shinchan, slots: [[612, 574, 920, 660, 0.0], [620, 1344, 904, 672, 0.0], [616, 2126, 912, 700, 0.0], [620, 2932, 904, 696, 0.0]] },
+  { id: "hotSauce", name: "Hot Sauce", src: tpl_hotSauce, slots: [[599, 408, 1078, 701, 0.0], [602, 1260, 1084, 607, 0.0], [598, 1998, 1076, 680, 0.0]] },
+  { id: "lilFlower", name: "Lil Flower", src: tpl_lilFlower, slots: [[604, 407, 1088, 726, 0.0], [598, 1192, 1027, 610, 0.0], [593, 1988, 1065, 699, 0.0]] },
+  { id: "boo", name: "Boo Party", src: tpl_boo, slots: [[601, 507, 1108, 809, 0.0], [601, 1356, 1108, 799, 0.0], [601, 2231, 1108, 884, 0.0]] },
+  { id: "discoSpidey", name: "Disco Spidey", src: tpl_discoSpidey, slots: [[940, 657, 507, 524, 0.0], [940, 1237, 507, 527, 0.0], [938, 1832, 510, 527, 0.0]] },
+  { id: "redSpidey", name: "Spidey Brand New Day", src: tpl_redSpidey, slots: [[598, 364, 686, 514, 0.0], [600, 924, 683, 531, 0.0], [603, 1495, 683, 534, 0.0]] },
+  { id: "the1975", name: "The 1975", src: tpl_the1975, slots: [[473, 1037, 363, 341, 0.159], [430, 1391, 363, 336, 0.159], [385, 1739, 359, 339, 0.159]] },
+  { id: "scrapDiary", name: "Diary Polaroid", src: tpl_scrapDiary, slots: [[687, 807, 367, 350, 0.0], [714, 1176, 367, 354, 0.0], [739, 1542, 364, 364, 0.0]] },
+  { id: "arctic", name: "Monochrome", src: tpl_arctic, slots: [[913, 756, 505, 351, 0.0], [908, 1148, 509, 351, 0.0], [904, 1540, 509, 351, 0.0]] },
 ];
 
 
@@ -429,13 +458,32 @@ async function composeScrapbook(shots, theme, caption) {
     const img = images[i];
     const cx = s.edge === "left" ? PAD / 2 : s.edge === "right" ? width - PAD / 2 : PAD + s.along * PHOTO_W;
     const cy = s.edge === "bottom" ? footerY + FOOTER * 0.25 : PAD + s.along * stackH;
-    const ratio = s.size / Math.max(img.width, img.height); // jaga proporsi stiker
+    const ratio = s.size / Math.max(img.width, img.height); 
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate((s.rotation * Math.PI) / 180);
     ctx.drawImage(img, (-img.width * ratio) / 2, (-img.height * ratio) / 2, img.width * ratio, img.height * ratio);
     ctx.restore();
   });
+  return canvas;
+}
+
+
+async function composeTemplate(shots, template) {
+  const image = await loadImage(template.src);
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  template.slots.forEach(([x, y, w, h, angle], i) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.drawImage(shots[i], ...coverCrop(shots[i].width, shots[i].height, w, h), -w / 2, -h / 2, w, h);
+    ctx.restore();
+  });
+  ctx.drawImage(image, 0, 0);
   return canvas;
 }
 
@@ -526,13 +574,29 @@ function IntroScreen({ s, set, onStart, starting }) {
         {photo && (
           <div>
             <Step n="3" title="Desain strip">
-              <p className="label">Jumlah foto</p>
-              <Chips value={s.count} onChange={(count) => set({ count })}
-                options={[3, 4].map((id) => ({ id, label: `${id} foto` }))} />
               <p className="label">Gaya</p>
               <Chips value={s.style} onChange={(style) => set({ style })}
-                options={[{ id: "simple", label: "Simple" }, { id: "scrapbook", label: "Scrapbook" }]} />
-              {s.style === "simple" ? (
+                options={[{ id: "template", label: "Template" }, { id: "simple", label: "Simple" }, { id: "scrapbook", label: "Scrapbook" }]} />
+              {s.style === "template" ? (
+                <p className="hint">Jumlah foto mengikuti template.</p>
+              ) : (
+                <>
+                  <p className="label">Jumlah foto</p>
+                  <Chips value={s.count} onChange={(count) => set({ count })}
+                    options={[3, 4].map((id) => ({ id, label: `${id} foto` }))} />
+                </>
+              )}
+              {s.style === "template" && (
+                <div className="templates">
+                  {TEMPLATES.map((t) => (
+                    <button key={t.id} type="button" className={`template${s.template === t.id ? " on" : ""}`}
+                      aria-pressed={s.template === t.id} onClick={() => set({ template: t.id })}>
+                      <img src={t.src} alt="" loading="lazy" />{t.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {s.style === "template" ? null : s.style === "simple" ? (
                 <>
                   <p className="label">Warna</p>
                   <Chips value={s.color} onChange={(color) => set({ color })}
@@ -550,9 +614,13 @@ function IntroScreen({ s, set, onStart, starting }) {
                   ))}
                 </div>
               )}
-              <p className="label">Tulisan di bawah strip (opsional)</p>
-              <input type="text" maxLength={30} placeholder="PHOTO BOOTH" value={s.caption}
-                onChange={(e) => set({ caption: e.target.value })} />
+              {s.style !== "template" && (
+                <>
+                  <p className="label">Tulisan di bawah strip (opsional)</p>
+                  <input type="text" maxLength={30} placeholder="PHOTO BOOTH" value={s.caption}
+                    onChange={(e) => set({ caption: e.target.value })} />
+                </>
+              )}
             </Step>
           </div>
         )}
@@ -750,13 +818,14 @@ export default function PhotoBooth() {
   const [screen, setScreen] = useState("intro");
   const [settings, setSettings] = useState({
     mode: "photo", facing: "user", filter: "normal", count: 3,
-    style: "simple", color: "white", frame: "film", theme: SCRAPBOOK[0].id, caption: "",
+    style: "template", template: TEMPLATES[0].id, color: "white", frame: "film", theme: SCRAPBOOK[0].id, caption: "",
   });
   const set = (patch) => setSettings((prev) => ({ ...prev, ...patch }));
   const [starting, setStarting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [cam, setCam] = useState({});
+  const [ratio, setRatio] = useState(4 / 3);
   const [progress, setProgress] = useState(0);
   const [baseBlob, setBaseBlob] = useState(null);
   const [overlays, setOverlays] = useState([]);
@@ -768,7 +837,7 @@ export default function PhotoBooth() {
   const streamRef = useRef(null);
   const recorderRef = useRef(null);
   const baseRef = useRef(null);
-  const runRef = useRef(0); 
+  const runRef = useRef(0);
 
   const filterCss = FILTERS.find((f) => f.id === settings.filter).css;
   const mirror = settings.facing === "user";
@@ -804,7 +873,6 @@ export default function PhotoBooth() {
     }
   }, [screen]);
 
-
   useEffect(() => {
     if (!kiosk || screen !== "result") return setKioskLeft(null);
     setKioskLeft(30);
@@ -823,7 +891,10 @@ export default function PhotoBooth() {
   async function start() {
     const run = ++runRef.current;
     const alive = () => run === runRef.current;
-    const { mode, count, facing } = settings;
+    const { mode, facing } = settings;
+    const template = mode === "photo" && settings.style === "template"
+      ? TEMPLATES.find((t) => t.id === settings.template) : null;
+    const count = template ? template.slots.length : settings.count;
     setError("");
     setStarting(true);
     unlockSounds();
@@ -845,6 +916,7 @@ export default function PhotoBooth() {
     streamRef.current = stream;
     setStarting(false);
     setCam({ note: "Menyiapkan kamera..." });
+    setRatio(4 / 3);
     setScreen("session");
 
     try {
@@ -853,7 +925,7 @@ export default function PhotoBooth() {
       if (!videoRef.current?.videoWidth) throw new Error("Kamera tidak menampilkan gambar. Tutup aplikasi lain yang memakai kamera.");
       const el = videoRef.current;
       const resolution = `${el.videoWidth}×${el.videoHeight}`;
-      await sleep(600); // beri waktu fokus & exposure
+      await sleep(600); 
 
       const countdown = async (label) => {
         for (const n of [3, 2, 1]) {
@@ -864,13 +936,16 @@ export default function PhotoBooth() {
         }
         if (!alive()) return;
         setCam({ smile: true, label, note: "Tahan posenya..." });
-        await sleep(600); // hening sebentar sebelum jepret / rekam
+        await sleep(600); 
       };
 
       if (mode === "photo") {
         const shots = [];
         for (let i = 1; i <= count; i++) {
           const label = `Foto ${i} dari ${count}`;
+          
+          const ratio = template ? template.slots[i - 1][2] / template.slots[i - 1][3] : 4 / 3;
+          setRatio(ratio);
           await countdown(label);
           if (!alive()) return;
           const shot = captureFrame(el, 1600, filterCss, mirror);
@@ -888,7 +963,9 @@ export default function PhotoBooth() {
         setProgress(null);
         setScreen("processing");
         await sleep(100);
-        const canvas = settings.style === "scrapbook"
+        const canvas = template
+          ? await composeTemplate(shots, template)
+          : settings.style === "scrapbook"
           ? await composeScrapbook(shots, SCRAPBOOK.find((t) => t.id === settings.theme), settings.caption)
           : composeSimple(shots, FRAMES.find((f) => f.id === settings.frame),
               COLORS.find((c) => c.id === settings.color), settings.caption);
@@ -1000,7 +1077,7 @@ export default function PhotoBooth() {
 
         {screen === "session" && (
           <section>
-            <div className="camera">
+            <div className="camera" style={{ aspectRatio: ratio, maxWidth: `calc((100dvh - 150px) * ${ratio})` }}>
               <video ref={videoRef} autoPlay playsInline muted
                 style={{ filter: settings.mode === "video" ? "none" : filterCss, transform: mirror && settings.mode !== "video" ? "scaleX(-1)" : "none" }} />
               {cam.label && <span className="badge">{cam.label}</span>}
@@ -1035,14 +1112,14 @@ export default function PhotoBooth() {
         )}
 
         {screen === "gallery" && <Gallery />}
-      </main>
-
-      <footer style={{ textAlign: "center", color: "#F5ECDD", opacity: 0.6, fontSize: 11, marginTop: 14 }}>
+      </main><footer style={{ textAlign: "center", color: "#F5ECDD", opacity: 0.6, fontSize: 11, marginTop: 14 }}>
   Icons by Icon MarketPK, magnific, lavrem_ash, Laisa Islam Ani, Radhe Icon, iconsmind from{" "}
   <a href="https://www.flaticon.com" target="_blank" rel="noreferrer" style={{ color: "inherit" }}>
     Flaticon
   </a>
 </footer>
+
+
     </div>
   );
 }
@@ -1078,6 +1155,10 @@ body{margin:0;background:#170508}
 .mode .icon{display:block;width:36px;height:36px;margin:0 auto 6px}
 .chip.emoji{font-size:22px;padding:4px 10px}
 .swatch{width:16px;height:16px;border-radius:50%;border:1px solid #888}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;max-height:420px;overflow:auto;padding:2px}
+.template{display:flex;flex-direction:column;gap:4px;align-items:center;padding:6px;border-radius:10px;border:3px solid transparent;background:#fff;color:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.template img{width:100%;height:150px;object-fit:contain;background:#999;border-radius:6px}
+.template.on{border-color:#14100E;background:#FCE3B5}
 .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 .theme{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:12px;border:3px solid transparent;font-weight:700;cursor:pointer}
 .theme img{width:44px;height:44px;object-fit:contain}
