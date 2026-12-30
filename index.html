@@ -19,6 +19,29 @@
   </head>
   <body style="margin:0;">
     <div id="root"></div>
+    <script>
+  (function () {
+    var ua = navigator.userAgent;
+    var inApp = /Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|; wv\)/.test(ua);
+    if (!inApp || location.search.indexOf("noredirect") > -1) return;
+
+    var bar = document.createElement("a");
+    bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:14px;border-radius:12px;background:#E8A33D;color:#14100E;font:700 14px system-ui;text-align:center;text-decoration:none";
+
+    if (/Android/.test(ua)) {
+      var fallback = location.origin + location.pathname + "?noredirect=1";
+      var intent = "intent://" + location.host + location.pathname +
+        "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+        encodeURIComponent(fallback) + ";end";
+      bar.href = intent;
+      bar.textContent = "Ketuk untuk buka di Chrome";
+      location.href = intent; // coba otomatis
+    } else {
+      bar.textContent = "Ketuk menu (⋯) lalu pilih Buka di browser, supaya download lancar";
+    }
+    document.body.appendChild(bar);
+  })();
+</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
