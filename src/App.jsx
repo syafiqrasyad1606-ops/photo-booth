@@ -243,13 +243,78 @@ function useObjectUrl(blob) {
   return url;
 }
 
-function downloadBlob(blob, name) {
-  const url = URL.createObjectURL(blob);
+function anchorDownload(url, name) {
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
+  document.body.appendChild(link); // sebagian browser HP butuh link ada di halaman
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  link.remove();
+}
+
+// Cadangan: tampilkan hasilnya supaya bisa disimpan manual (tekan lama)
+function showSaveSheet(url, blob, name, message) {
+  document.getElementById("save-sheet")?.remove();
+  const sheet = document.createElement("div");
+  sheet.id = "save-sheet";
+  sheet.style.cssText = "position:fixed;inset:0;z-index:999;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff;font:14px system-ui;text-align:center";
+
+  const media = document.createElement(blob.type.startsWith("video") ? "video" : "img");
+  media.src = url;
+  media.controls = true;
+  media.playsInline = true;
+  media.style.cssText = "max-width:100%;max-height:65vh;min-height:0";
+
+  const text = document.createElement("p");
+  text.textContent = message;
+  text.style.margin = "0";
+
+  const again = document.createElement("button");
+  again.textContent = "Coba download lagi";
+  again.onclick = () => anchorDownload(url, name);
+
+  const close = document.createElement("button");
+  close.textContent = "Tutup";
+  close.onclick = () => sheet.remove();
+
+  [again, close].forEach((b) => {
+    b.style.cssText = "width:min(320px,100%);min-height:46px;border-radius:12px;border:0;background:#EDE3D0;color:#14100E;font-weight:700;font-size:15px";
+  });
+  sheet.append(media, text, again, close);
+  document.body.appendChild(sheet);
+}
+
+async function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const isInApp = /Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly|; wv\)/.test(ua);
+
+  if (isInApp) {
+    showSaveSheet(url, blob, name, "Browser di dalam aplikasi sering memblokir download. Tekan lama gambarnya untuk menyimpan, atau buka link web ini di Chrome / Safari.");
+    return;
+  }
+
+  if (isIOS) {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] }); // pilih "Simpan Gambar" / "Simpan Video"
+        return;
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    showSaveSheet(url, blob, name, "Tekan lama gambarnya lalu pilih Simpan ke Foto.");
+    return;
+  }
+
+  anchorDownload(url, name);
+  if (isAndroid) {
+    showSaveSheet(url, blob, name, "Cek folder Download / Galeri. Kalau belum masuk, tekan lama gambarnya lalu pilih Download gambar.");
+  }
+  // URL sengaja tidak langsung dihapus: HP kadang lambat mulai download
 }
 
 async function shareBlob(blob, name) {
@@ -257,13 +322,12 @@ async function shareBlob(blob, name) {
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: "Photo Booth Odoi" });
+      return;
     } catch (e) {
-      if (e.name !== "AbortError") downloadBlob(blob, name);
+      if (e.name === "AbortError") return;
     }
-    return;
   }
   downloadBlob(blob, name);
-  alert("Browser ini belum bisa bagikan langsung. File sudah di-download, kirim manual ya.");
 }
 
 
