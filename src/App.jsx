@@ -31,7 +31,14 @@ import yellowCat2 from "./assets/stickers/yellow cat 2.png";
 import cute from "./assets/stickers/cute.png";
 
 import tpl_spideyFilm from "./assets/templates/spideyFilm.webp";
-import tpl_spideyPolaroid from "./assets/templates/spideyPolaroid.webp";
+import tpl_halloween from "./assets/templates/halloween.webp";
+import tpl_punkRock from "./assets/templates/punkRock.webp";
+import tpl_newYear from "./assets/templates/newYear.webp";
+import tpl_birthdaySilver from "./assets/templates/birthdaySilver.webp";
+import tpl_birthdayKraft from "./assets/templates/birthdayKraft.webp";
+import tpl_receipt from "./assets/templates/receipt.webp";
+import tpl_starTour from "./assets/templates/starTour.webp";
+import tpl_spideyTicket from "./assets/templates/spideyTicket.webp";
 import tpl_toyStory from "./assets/templates/toyStory.webp";
 import tpl_shinchan from "./assets/templates/shinchan.webp";
 import tpl_hotSauce from "./assets/templates/hotSauce.webp";
@@ -104,8 +111,15 @@ const SCRAPBOOK = [
 
 
 const TEMPLATES = [
+  { id: "halloween", name: "Halloween", src: tpl_halloween, slots: [[461, 269, 541, 418, 0], [454, 734, 541, 422, 0], [448, 1202, 538, 426, 0], [441, 1669, 538, 426, 0]] },
+  { id: "punkRock", name: "Punk Rock", src: tpl_punkRock, slots: [[341, 442, 531, 418, 0], [334, 867, 518, 398, 0], [334, 1294, 518, 394, 0]] },
+  { id: "newYear", name: "New Year", src: tpl_newYear, slots: [[427, 846, 728, 531, 0], [427, 1426, 728, 531, 0], [427, 2006, 728, 531, 0]] },
+  { id: "birthdaySilver", name: "Birthday Silver", src: tpl_birthdaySilver, slots: [[315, 935, 397, 297, 0], [315, 1267, 397, 297, 0], [315, 1598, 397, 297, 0], [315, 1930, 397, 297, 0]] },
+  { id: "birthdayKraft", name: "Birthday Kraft", src: tpl_birthdayKraft, slots: [[878, 307, 403, 332, 0], [887, 659, 403, 329, 0], [896, 1015, 403, 329, 0], [904, 1366, 403, 338, 0]] },
+    { id: "receipt", name: "Receipt", src: tpl_receipt, slots: [[597, 1099, 967, 725, 0], [597, 1915, 967, 730, 0], [597, 2728, 967, 728, 0]] },
+  { id: "starTour", name: "Star World Tour", src: tpl_starTour, slots: [[448, 341, 593, 427, 0], [448, 820, 593, 420, 0], [449, 1289, 590, 413, 0], [452, 1757, 602, 413, 0]] },
   { id: "spideyFilm", name: "Spidey Film", src: tpl_spideyFilm, slots: [[353, 529, 445, 334, 0.0], [355, 900, 445, 336, 0.0], [355, 1273, 443, 333, 0.0]] },
-  { id: "spideyPolaroid", name: "Spidey Polaroid", src: tpl_spideyPolaroid, slots: [[784, 452, 588, 463, 0.246], [739, 1035, 591, 463, 0.087], [606, 1624, 588, 467, 0.306]] },
+  { id: "spideyTicket", name: "Spidey Ticket", src: tpl_spideyTicket, slots: [[669, 711, 603, 393, 0.172], [594, 1137, 604, 393, 0.177], [519, 1563, 605, 395, 0.182]] },
   { id: "toyStory", name: "Toy Story", src: tpl_toyStory, slots: [[600, 437, 781, 526, 0.0], [600, 1117, 781, 526, 0.0], [600, 1813, 781, 526, 0.0]] },
   { id: "shinchan", name: "Shin-chan", src: tpl_shinchan, slots: [[612, 574, 920, 660, 0.0], [620, 1344, 904, 672, 0.0], [616, 2126, 912, 700, 0.0], [620, 2932, 904, 696, 0.0]] },
   { id: "hotSauce", name: "Hot Sauce", src: tpl_hotSauce, slots: [[599, 408, 1078, 701, 0.0], [602, 1260, 1084, 607, 0.0], [598, 1998, 1076, 680, 0.0]] },
