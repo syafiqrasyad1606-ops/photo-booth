@@ -620,7 +620,109 @@ function Step({ n, title, children }) {
   );
 }
 
-function IntroScreen({ s, set, onStart, starting }) {
+/* Pakai foto sendiri (tanpa kamera) */
+// Potong foto sesuai bentuk slot (posisi px/py diatur user), lalu beri filter
+function preparePhoto({ img, px, py }, ratio, filterCss) {
+  const [, , sw, sh] = coverCrop(img.naturalWidth, img.naturalHeight, ratio, 1);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(Math.min(1600, sw));
+  canvas.height = Math.round(canvas.width / ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  if (CANVAS_FILTER_OK) ctx.filter = filterCss || "none";
+  ctx.drawImage(img, (img.naturalWidth - sw) * px, (img.naturalHeight - sh) * py, sw, sh, 0, 0, canvas.width, canvas.height);
+  if (!CANVAS_FILTER_OK && filterCss) applyFilterManually(ctx, canvas.width, canvas.height, filterCss);
+  return canvas;
+}
+
+function UploadScreen({ ratios, filterCss, onDone, onBack, busy }) {
+  const [photos, setPhotos] = useState(() => ratios.map(() => null));
+  const [message, setMessage] = useState("");
+
+  const pick = async (e, start) => {
+    const files = [...e.target.files];
+    e.target.value = ""; // supaya file yang sama bisa dipilih lagi
+    if (!files.length) return;
+    setMessage("");
+    const loaded = [];
+    for (const file of files.slice(0, ratios.length - start)) {
+      const url = URL.createObjectURL(file);
+      try {
+        loaded.push({ img: await loadImage(url), url, px: 0.5, py: 0.5 });
+      } catch {
+        URL.revokeObjectURL(url);
+        setMessage("Ada foto yang formatnya tidak didukung. Pakai JPG atau PNG ya.");
+      }
+    }
+    setPhotos((prev) => {
+      const next = [...prev];
+      loaded.forEach((p, i) => { next[start + i] = p; });
+      return next;
+    });
+  };
+
+  // Geser foto di dalam kotak untuk mengatur bagian yang terlihat
+  const drag = (e, i) => {
+    const el = e.currentTarget;
+    const box = el.getBoundingClientRect();
+    const { img, px, py } = photos[i];
+    const scale = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
+    const extraX = img.naturalWidth * scale - box.width;
+    const extraY = img.naturalHeight * scale - box.height;
+    const { clientX, clientY } = e;
+    el.setPointerCapture(e.pointerId);
+    el.onpointermove = (ev) => {
+      const next = {
+        px: extraX > 1 ? clamp(px - (ev.clientX - clientX) / extraX, 0, 1) : 0.5,
+        py: extraY > 1 ? clamp(py - (ev.clientY - clientY) / extraY, 0, 1) : 0.5,
+      };
+      setPhotos((prev) => prev.map((p, k) => (k === i ? { ...p, ...next } : p)));
+    };
+    el.onpointerup = el.onpointercancel = () => { el.onpointermove = null; };
+  };
+
+  const empty = photos.findIndex((p) => !p);
+
+  return (
+    <section className="upload">
+      <h2>Pakai foto sendiri</h2>
+      <p className="hint">Butuh {ratios.length} foto. Geser foto di dalam kotak untuk mengatur posisinya. Foto tetap di perangkatmu.</p>
+      {message && <p className="error" role="alert">{message}</p>}
+      {empty >= 0 && (
+        <label className="btn primary file">
+          Pilih foto (bisa sekaligus)
+          <input type="file" accept="image/*" multiple onChange={(e) => pick(e, empty)} />
+        </label>
+      )}
+      <div className="slots">
+        {photos.map((p, i) => (
+          <div key={i}>
+            <p className="label">Foto {i + 1}</p>
+            {p ? (
+              <div className="slot" style={{ aspectRatio: ratios[i] }} onPointerDown={(e) => drag(e, i)}>
+                <img src={p.url} alt={`Foto ${i + 1}`} draggable="false"
+                  style={{ objectPosition: `${p.px * 100}% ${p.py * 100}%`, filter: filterCss }} />
+              </div>
+            ) : (
+              <div className="slot" style={{ aspectRatio: ratios[i] }} />
+            )}
+            <label className="btn file">
+              {p ? "Ganti" : "Pilih"}
+              <input type="file" accept="image/*" onChange={(e) => pick(e, i)} />
+            </label>
+          </div>
+        ))}
+      </div>
+      <button type="button" className="btn primary" disabled={empty >= 0 || busy}
+        onClick={() => onDone(photos.map((p, i) => preparePhoto(p, ratios[i], filterCss)))}>
+        Lanjut hias foto
+      </button>
+      <button type="button" className="btn" onClick={onBack}>Kembali</button>
+    </section>
+  );
+}
+
+function IntroScreen({ s, set, onStart, onUpload, starting }) {
   const photo = s.mode === "photo";
   return (
     <section>
@@ -707,6 +809,11 @@ function IntroScreen({ s, set, onStart, starting }) {
       <button type="button" className="btn primary start" onClick={onStart} disabled={starting}>
         {starting ? "Meminta izin kamera..." : "Mulai Sesi"}
       </button>
+      {photo && (
+        <button type="button" className="btn" onClick={onUpload} disabled={starting}>
+          Upload foto sendiri (tanpa kamera)
+        </button>
+      )}
     </section>
   );
 }
@@ -966,6 +1073,40 @@ export default function PhotoBooth() {
     setKiosk(!kiosk);
   };
 
+  // Template yang sedang dipilih (null kalau gaya Simple / Scrapbook)
+  const activeTemplate = () => settings.style === "template"
+    ? TEMPLATES.find((t) => t.id === settings.template) : null;
+
+  async function buildStrip(shots, template, alive) {
+    const canvas = template
+      ? await composeTemplate(shots, template)
+      : settings.style === "scrapbook"
+      ? await composeScrapbook(shots, SCRAPBOOK.find((t) => t.id === settings.theme), settings.caption)
+      : composeSimple(shots, FRAMES.find((f) => f.id === settings.frame),
+          COLORS.find((c) => c.id === settings.color), settings.caption);
+    const blob = await toBlob(canvas);
+    if (!alive()) return;
+    baseRef.current = canvas;
+    setBaseBlob(blob);
+    setScreen("edit");
+  }
+
+  async function useUploads(shots) {
+    const run = ++runRef.current;
+    const alive = () => run === runRef.current;
+    setError("");
+    setProgress(null);
+    setScreen("processing");
+    try {
+      await buildStrip(shots, activeTemplate(), alive);
+    } catch (e) {
+      if (!alive()) return;
+      console.error(e);
+      setError("Gagal memproses foto. Coba foto lain atau foto yang ukurannya lebih kecil.");
+      setScreen("intro");
+    }
+  }
+
   async function start() {
     const run = ++runRef.current;
     const alive = () => run === runRef.current;
@@ -1041,17 +1182,7 @@ export default function PhotoBooth() {
         setProgress(null);
         setScreen("processing");
         await sleep(100);
-        const canvas = template
-          ? await composeTemplate(shots, template)
-          : settings.style === "scrapbook"
-          ? await composeScrapbook(shots, SCRAPBOOK.find((t) => t.id === settings.theme), settings.caption)
-          : composeSimple(shots, FRAMES.find((f) => f.id === settings.frame),
-              COLORS.find((c) => c.id === settings.color), settings.caption);
-        const blob = await toBlob(canvas);
-        if (!alive()) return;
-        baseRef.current = canvas;
-        setBaseBlob(blob);
-        setScreen("edit");
+        await buildStrip(shots, template, alive);
         return;
       }
 
@@ -1151,7 +1282,15 @@ export default function PhotoBooth() {
 
       <main className={screen === "session" ? "session" : ""}>
         {error && <p className="error" role="alert">{error}</p>}
-        {screen === "intro" && <IntroScreen s={settings} set={set} onStart={start} starting={starting} />}
+        {screen === "intro" && <IntroScreen s={settings} set={set} onStart={start} starting={starting}
+          onUpload={() => { setError(""); setScreen("upload"); }} />}
+
+        {screen === "upload" && (
+          <UploadScreen filterCss={filterCss} onDone={useUploads} onBack={reset}
+            ratios={activeTemplate()
+              ? activeTemplate().slots.map((slot) => slot[2] / slot[3])
+              : Array(settings.count).fill(4 / 3)} />
+        )}
 
         {screen === "session" && (
           <section>
@@ -1204,6 +1343,12 @@ export default function PhotoBooth() {
 
 
 const CSS = `
+.pb .file{display:flex;align-items:center;justify-content:center;position:relative}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file:focus-within{outline:3px solid #E8A33D;outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:end;margin-top:8px}
+.slot{width:100%;background:#24171318;border-radius:10px;overflow:hidden}
+.slot img{display:block;width:100%;height:100%;object-fit:cover;cursor:grab;touch-action:none;user-select:none}
 body{margin:0;background:#170508}
 .pb{min-height:100vh;min-height:100dvh;padding:16px max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
   background:radial-gradient(ellipse at top,#4a1219,#2B0A10 55%,#170508);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#241713}
